@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Procedimentos Operacionais Padrão (POP) — Polícia Federal UNI-PF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            charcoal: '#121826',
+            panel: '#172033',
+            tacticalGold: '#d4a017',
+            goldBright: '#f5b921',
+            steelBorder: '#1e293b',
+            inkLight: '#e5e7eb',
+            inkMuted: '#94a3b8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Estilos complementares para rolagem de âncoras, impressão e realce de busca */
+    body {
+      background-color: #0b0f17;
+      color: #e5e7eb;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    section[id], div[id] {
+      scroll-margin-top: 5.5rem;
+    }
+
+    mark.search-highlight {
+      background-color: rgba(245, 185, 33, 0.28);
+      color: #fef08a;
+      padding: 0.05rem 0.2rem;
+      border-radius: 0.25rem;
+      border: 1px solid rgba(245, 185, 33, 0.5);
+    }
+
+    /* Barra de rolagem discreta compatível com tema escuro tático */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243249;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a017;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-inkLight antialiased selection:bg-tacticalGold/30 selection:text-goldBright">
+
+  <!-- Barra de progresso de leitura no topo -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-steelBorder/60 no-print">
+    <div id="readingProgress" class="h-full w-0 bg-gradient-to-r from-tacticalGold via-goldBright to-amber-300 transition-all duration-150"></div>
+  </div>
+
+  <!-- Cabeçalho fixo superior com navegação rápida e busca -->
+  <header class="sticky top-0 z-40 border-b border-steelBorder bg-obsidian/90 backdrop-blur-md no-print">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Identidade institucional -->
+      <div class="flex items-center gap-3">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          class="inline-flex items-center justify-center rounded-xl border border-steelBorder bg-charcoal p-2.5 text-inkLight transition hover:border-tacticalGold hover:text-goldBright lg:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <a href="#topo" class="flex items-center gap-3 group">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-tacticalGold/50 bg-gradient-to-br from-panel to-charcoal text-goldBright shadow-md shadow-black/40">
+            <!-- Emblema SVG tático / estrela institucional -->
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.85 8.26L21.75 9.27L16.75 14.14L17.93 21.02L12 17.77L6.07 21.02L7.25 14.14L2.25 9.27L9.15 8.26L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">POLÍCIA FEDERAL – UNI-PF</span>
+              <span class="hidden rounded-md border border-tacticalGold/40 bg-tacticalGold/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-goldBright sm:inline-block">POP</span>
+            </div>
+            <p class="text-[11px] text-inkMuted">Manual de Procedimentos Operacionais Padrão</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Campo de busca em tempo real + atalho de salto -->
+      <div class="flex w-full items-center gap-2 sm:w-auto sm:flex-1 sm:max-w-md lg:max-w-lg">
+        <div class="relative flex-1">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-inkMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar artigo, termo, prefixo, uniforme..."
+            aria-label="Buscar no manual"
+            class="w-full rounded-xl border border-steelBorder bg-charcoal py-2 pl-9 pr-9 text-sm text-inkLight placeholder-inkMuted transition focus:border-tacticalGold focus:outline-none focus:ring-2 focus:ring-tacticalGold/25"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Limpar busca"
+            aria-label="Limpar busca"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-inkMuted hover:bg-panel hover:text-white"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <a
+          href="#sumario"
+          class="hidden shrink-0 rounded-xl border border-steelBorder bg-charcoal px-3 py-2 text-xs font-semibold text-inkLight transition hover:border-tacticalGold hover:text-goldBright md:inline-flex md:items-center md:gap-1.5"
+        >
+          <span>Sumário</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Barra de atalhos rápidos horizontais -->
+    <nav aria-label="Atalhos rápidos do manual" class="border-t border-steelBorder/70 bg-charcoal/80">
+      <div class="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <span class="mr-1 shrink-0 font-mono text-[11px] uppercase tracking-wider text-inkMuted">Seções:</span>
+        <a href="#apresentacao" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Apresentação</a>
+        <a href="#sumario" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Sumário</a>
+        <a href="#titulo-1" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Tít. I • Gerais</a>
+        <a href="#titulo-2" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Tít. II • UNI-PF</a>
+        <a href="#titulo-3" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Tít. III • Diretrizes</a>
+        <a href="#titulo-4" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Tít. IV • Conduta</a>
+        <a href="#secao-uniformizacao" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Uniformes</a>
+        <a href="#secao-equipamentos" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Armonete</a>
+        <a href="#secao-comunicacoes" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Comunicações</a>
+        <a href="#secao-operacoes" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Operações</a>
+        <a href="#secao-mandados" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Mandados &amp; SOA</a>
+        <a href="#secao-evidencias" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Evidências &amp; RH</a>
+        <a href="#disposicoes-finais" class="shrink-0 rounded-lg border border-transparent px-2.5 py-1 font-medium text-inkMuted transition hover:border-tacticalGold/40 hover:bg-panel hover:text-goldBright">Disposições Finais</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Gaveta lateral para dispositivos móveis -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm no-print"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Menu lateral móvel"
+    class="fixed top-0 left-0 z-50 h-full w-80 max-w-[85vw] -translate-x-full overflow-y-auto border-r border-steelBorder bg-charcoal p-5 transition-transform duration-200 no-print"
+  >
+    <div class="mb-4 flex items-center justify-between border-b border-steelBorder pb-3">
+      <span class="font-mono text-xs font-bold uppercase tracking-wider text-goldBright">Índice do Manual POP</span>
+      <button
+        id="closeMobileMenuBtn"
+        type="button"
+        aria-label="Fechar menu"
+        class="rounded-lg border border-steelBorder bg-panel p-1.5 text-inkMuted hover:text-white"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileSidebarNav" class="space-y-4 text-sm"></div>
+  </aside>
+
+  <!-- Layout principal: Sidebar fixa no desktop + Conteúdo normativo -->
+  <div id="topo" class="mx-auto flex max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Sidebar / Índice Lateral (Desktop) -->
+    <aside aria-label="Navegação por capítulos" class="hidden w-72 shrink-0 lg:block no-print">
+      <div class="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-steelBorder bg-charcoal/90 p-4 shadow-xl shadow-black/30">
+        <div class="mb-3 flex items-center justify-between border-b border-steelBorder pb-2.5">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-goldBright">Navegação Rápida</span>
+          <span class="rounded-md bg-panel px-2 py-0.5 font-mono text-[11px] text-inkMuted">Art. 1º–94º</span>
+        </div>
+        <div id="desktopSidebarNav" class="space-y-3.5 text-xs"></div>
+      </div>
+    </aside>
+
+    <!-- Coluna Principal do Documento -->
+    <main class="min-w-0 flex-1 space-y-8">
+
+      <!-- Banner Institucional / Cabeçalho do POP -->
+      <section class="relative overflow-hidden rounded-3xl border border-tacticalGold/40 bg-gradient-to-br from-charcoal via-panel to-obsidian p-6 shadow-2xl shadow-black/50 sm:p-8">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-tacticalGold/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-cyan-500/5 blur-3xl"></div>
+
+        <div class="relative space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-tacticalGold/40 bg-obsidian/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-goldBright">
+            <span>Ministério da Justiça e Segurança Pública</span>
+            <span class="text-steelBorder">•</span>
+            <span>Departamento de Polícia Federal</span>
+          </div>
+
+          <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
+            POLÍCIA FEDERAL – UNI-PF
+          </h1>
+
+          <p class="text-base font-semibold text-goldBright sm:text-lg">
+            MANUAL DE PROCEDIMENTOS OPERACIONAIS PADRÃO
+          </p>
+
+          <div class="grid gap-3 pt-2 sm:grid-cols-2">
+            <div class="rounded-2xl border border-steelBorder bg-obsidian/75 p-3.5">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-inkMuted">Data de Publicação</span>
+              <span class="mt-0.5 block font-mono text-sm font-semibold text-white">//______</span>
+            </div>
+            <div class="rounded-2xl border border-steelBorder bg-obsidian/75 p-3.5">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-inkMuted">Elaboração</span>
+              <span class="mt-0.5 block text-sm font-semibold text-white">Diretoria da Polícia Federal – UNI-PF</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback da Busca -->
+      <div id="searchStatusBar" class="hidden items-center justify-between rounded-2xl border border-tacticalGold/50 bg-panel px-4 py-3 text-sm no-print">
+        <p id="searchStatusText" class="text-inkLight"></p>
+        <button
+          id="resetSearchInlineBtn"
+          type="button"
+          class="rounded-lg border border-tacticalGold/50 bg-tacticalGold/15 px-3 py-1 text-xs font-semibold text-goldBright transition hover:bg-tacticalGold/25"
+        >
+          Mostrar tudo
+        </button>
+      </div>
+
+      <!-- APRESENTAÇÃO -->
+      <section id="apresentacao" class="searchable-block rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="mb-4 flex items-center gap-2.5 border-b border-steelBorder pb-3">
+          <span class="h-6 w-1.5 rounded-full bg-tacticalGold"></span>
+          <h2 class="text-xl font-bold tracking-tight text-white">APRESENTAÇÃO</h2>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed text-inkLight sm:text-[15px]">
+          <p>A Polícia Federal de UNI-PF tem como fundamento a disciplina, o profissionalismo, a ética e o compromisso com a excelência no serviço público.</p>
+          <p>Este Manual de Procedimentos Operacionais Padrão (POP) estabelece as normas que regulamentam a atuação dos integrantes da corporação, padronizando procedimentos administrativos e operacionais para garantir organização, eficiência e segurança durante o exercício das atividades policiais.</p>
+          <p>Todo integrante da Polícia Federal deverá conhecer e cumprir integralmente as disposições contidas neste manual.</p>
+          <p>O desconhecimento das normas aqui previstas não exime qualquer policial de eventual responsabilização administrativa.</p>
+          <p>O compromisso com este POP representa o compromisso com a instituição, com os demais integrantes da corporação e com toda a sociedade atendida pela Polícia Federal de UNI-PF.</p>
+        </div>
+      </section>
+
+      <!-- SUMÁRIO -->
+      <section id="sumario" class="searchable-block rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="mb-5 flex items-center justify-between border-b border-steelBorder pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="h-6 w-1.5 rounded-full bg-tacticalGold"></span>
+            <h2 class="text-xl font-bold tracking-tight text-white">SUMÁRIO</h2>
+          </div>
+          <span class="font-mono text-xs text-inkMuted">Estrutura Normativa</span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-steelBorder bg-obsidian/70 p-4">
+            <a href="#titulo-1" class="font-bold text-goldBright hover:underline">TÍTULO I – Das Disposições Gerais</a>
+            <ul class="mt-2 space-y-1 pl-3 text-xs text-inkMuted sm:text-sm">
+              <li><a href="#cap-1-gerais" class="hover:text-white">Capítulo I – Finalidade</a></li>
+              <li><a href="#cap-2-gerais" class="hover:text-white">Capítulo II – Objetivos</a></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-steelBorder bg-obsidian/70 p-4">
+            <a href="#titulo-2" class="font-bold text-goldBright hover:underline">TÍTULO II – Da Polícia Federal de UNI-PF</a>
+            <ul class="mt-2 space-y-1 pl-3 text-xs text-inkMuted sm:text-sm">
+              <li><a href="#cap-1-pf-unipf" class="hover:text-white">Capítulo I – Instituição</a></li>
+              <li><a href="#cap-2-pf-unipf" class="hover:text-white">Capítulo II – Competências</a></li>
+              <li><a href="#cap-3-pf-unipf" class="hover:text-white">Capítulo III – Missão, Visão e Valores</a></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-steelBorder bg-obsidian/70 p-4">
+            <a href="#titulo-3" class="font-bold text-goldBright hover:underline">TÍTULO III – Das Diretrizes da Corporação</a>
+            <ul class="mt-2 space-y-1 pl-3 text-xs text-inkMuted sm:text-sm">
+              <li><a href="#cap-2-diretrizes" class="hover:text-white">Capítulo II – Hierarquia</a></li>
+              <li><a href="#cap-3-diretrizes" class="hover:text-white">Capítulo III – Disciplina</a></li>
+              <li><a href="#cap-4-diretrizes" class="hover:text-white">Capítulo IV – Ética</a></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-steelBorder bg-obsidian/70 p-4">
+            <a href="#titulo-4" class="font-bold text-goldBright hover:underline">TÍTULO IV – Da Conduta Funcional</a>
+            <ul class="mt-2 space-y-1 pl-3 text-xs text-inkMuted sm:text-sm">
+              <li><a href="#cap-1-conduta" class="hover:text-white">Capítulo I – Conduta em Serviço</a></li>
+              <li><a href="#cap-2-conduta" class="hover:text-white">Capítulo II – Conduta Fora de Serviço</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TÍTULO I – DISPOSIÇÕES GERAIS -->
+      <section id="titulo-1" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Título I</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DISPOSIÇÕES GERAIS</h2>
+        </div>
+
+        <div id="cap-1-gerais" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS FINALIDADES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 1°</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O presente Manual de Procedimentos Operacionais Padrão (POP) tem por finalidade estabelecer normas, diretrizes e procedimentos aplicáveis a todos os integrantes da Polícia Federal de UNI-PF.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 2°</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As disposições constantes neste Manual são de observância obrigatória para todos os policiais da corporação, independentemente da patente ou função exercida.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 3°</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O objetivo deste Manual é padronizar a atuação institucional, garantindo organização, disciplina, profissionalismo e eficiência em todas as atividades desenvolvidas pela Polícia Federal.</p>
+          </article>
+        </div>
+
+        <div id="cap-2-gerais" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DOS OBJETIVOS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 4º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">São objetivos deste Manual:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Padronizar os procedimentos operacionais da corporação;</li>
+              <li><strong class="text-goldBright">II</strong> – Estabelecer normas de conduta funcional;</li>
+              <li><strong class="text-goldBright">III</strong> – Fortalecer a disciplina e a hierarquia;</li>
+              <li><strong class="text-goldBright">IV</strong> – Promover a integração entre os setores da Polícia Federal;</li>
+              <li><strong class="text-goldBright">V</strong> – Garantir maior eficiência nas operações policiais;</li>
+              <li><strong class="text-goldBright">VI</strong> – Preservar a imagem institucional da corporação.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 5º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial é responsável pelo cumprimento deste Manual e deverá atuar sempre em conformidade com seus princípios.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TÍTULO II – DA POLÍCIA FEDERAL DE UNI-PF -->
+      <section id="titulo-2" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Título II</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DA POLÍCIA FEDERAL DE UNI-PF</h2>
+        </div>
+
+        <div id="cap-1-pf-unipf" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DA INSTITUIÇÃO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 6º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A Polícia Federal de UNI-PF é uma instituição permanente de polícia judiciária, responsável pela investigação de crimes de competência federal, produção de inteligência policial, execução de operações especiais e apoio às demais forças de segurança quando necessário.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 7º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A atuação da Polícia Federal fundamenta-se na legalidade, na imparcialidade, no profissionalismo e na preservação da ordem pública.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 8º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Diferentemente das corporações de policiamento ostensivo, a Polícia Federal possui natureza predominantemente investigativa, atuando na produção de provas, cumprimento de mandados judiciais, operações especializadas e atividades de inteligência.</p>
+          </article>
+        </div>
+
+        <div id="cap-2-pf-unipf" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DAS COMPETÊNCIAS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 9º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Compete à Polícia Federal:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Realizar investigações criminais;</li>
+              <li><strong class="text-goldBright">II</strong> – Cumprir mandados judiciais;</li>
+              <li><strong class="text-goldBright">III</strong> – Executar operações especiais;</li>
+              <li><strong class="text-goldBright">IV</strong> – Produzir inteligência policial;</li>
+              <li><strong class="text-goldBright">V</strong> – Apoiar operações integradas;</li>
+              <li><strong class="text-goldBright">VI</strong> – Efetuar prisões em flagrante ou por determinação judicial;</li>
+              <li><strong class="text-goldBright">VII</strong> – Coletar e preservar provas, respeitadas as atribuições específicas de cada cargo;</li>
+              <li><strong class="text-goldBright">VIII</strong> – Conduzir procedimentos investigatórios de competência da instituição.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="cap-3-pf-unipf" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – MISSÃO, VISÃO E VALORES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-goldBright">Missão</p>
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 10º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Executar atividades de polícia judiciária com excelência, assegurando investigações eficientes, operações organizadas e atuação pautada na legalidade e no respeito aos direitos fundamentais.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-goldBright">Visão</p>
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 11º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Ser reconhecida como uma corporação de excelência, referência em investigações criminais, inteligência policial e profissionalismo dentro da UNI-PF.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-goldBright">Valores</p>
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 12º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">São valores da Polícia Federal:</p>
+            <ul class="mt-2 grid gap-1.5 pl-4 text-sm text-inkLight sm:grid-cols-2">
+              <li><strong class="text-goldBright">I</strong> – Ética;</li>
+              <li><strong class="text-goldBright">II</strong> – Disciplina;</li>
+              <li><strong class="text-goldBright">III</strong> – Hierarquia;</li>
+              <li><strong class="text-goldBright">IV</strong> – Respeito;</li>
+              <li><strong class="text-goldBright">V</strong> – Profissionalismo;</li>
+              <li><strong class="text-goldBright">VI</strong> – Transparência;</li>
+              <li><strong class="text-goldBright">VII</strong> – Comprometimento;</li>
+              <li><strong class="text-goldBright">VIII</strong> – Trabalho em equipe.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- TÍTULO III – DAS DIRETRIZES DA CORPORAÇÃO -->
+      <section id="titulo-3" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Título III</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DAS DIRETRIZES DA CORPORAÇÃO</h2>
+        </div>
+
+        <div id="cap-2-diretrizes" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DA HIERARQUIA</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 16º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A hierarquia constitui um dos pilares fundamentais da Polícia Federal e deve ser respeitada por todos os integrantes.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 17º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Ordens emitidas por superiores hierárquicos deverão ser cumpridas de forma imediata, desde que estejam em conformidade com este Manual e com as normas internas da corporação.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 18º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É vedado:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Desrespeitar superiores ou subordinados;</li>
+              <li><strong class="text-goldBright">II</strong> – Contestar ordens durante operações;</li>
+              <li><strong class="text-goldBright">III</strong> – Criar conflitos internos;</li>
+              <li><strong class="text-goldBright">IV</strong> – Utilizar o rádio para discussões;</li>
+              <li><strong class="text-goldBright">V</strong> – Promover qualquer ato que comprometa a disciplina institucional.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div id="cap-3-diretrizes" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – DA DISCIPLINA</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 19º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A disciplina é indispensável ao funcionamento da Polícia Federal e deverá ser observada em todas as atividades administrativas e operacionais.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 20º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial deverá agir com responsabilidade, organização e comprometimento, zelando pelo patrimônio da corporação e pelo cumprimento das normas institucionais.</p>
+          </article>
+        </div>
+
+        <div id="cap-4-diretrizes" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO IV – DA ÉTICA</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 21º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O comportamento ético é requisito essencial para o exercício da função policial.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 22º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É dever do policial:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Tratar todos os cidadãos e colegas com respeito;</li>
+              <li><strong class="text-goldBright">II</strong> – Agir com imparcialidade;</li>
+              <li><strong class="text-goldBright">III</strong> – Preservar o sigilo das investigações;</li>
+              <li><strong class="text-goldBright">IV</strong> – Utilizar os recursos institucionais exclusivamente em serviço;</li>
+              <li><strong class="text-goldBright">V</strong> – Zelar pela credibilidade da Polícia Federal.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 23º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É proibido utilizar a estrutura da corporação para obtenção de vantagens pessoais, favorecimentos ou qualquer conduta incompatível com os princípios institucionais.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TÍTULO IV – DA CONDUTA FUNCIONAL -->
+      <section id="titulo-4" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Título IV</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DA CONDUTA FUNCIONAL</h2>
+        </div>
+
+        <div id="cap-1-conduta" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DA CONDUTA EM SERVIÇO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 24º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Durante o serviço, todo policial deverá manter postura profissional, respeitando superiores, subordinados, autoridades e cidadãos.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 25º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É dever do policial apresentar-se uniformizado conforme a atividade desempenhada, manter linguagem compatível com o ambiente institucional e cumprir rigorosamente as determinações do Comando.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 26º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O policial deverá manter permanente compromisso com a disciplina, evitando discussões, conflitos internos e comportamentos que prejudiquem o andamento das atividades da corporação.</p>
+          </article>
+        </div>
+
+        <div id="cap-2-conduta" class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DA CONDUTA FORA DE SERVIÇO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 27º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Mesmo fora do expediente, espera-se que o integrante preserve a imagem da Polícia Federal, evitando condutas que possam comprometer a reputação da instituição.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 28º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É vedado expor conflitos internos, desrespeitar integrantes da corporação em ambientes públicos ou praticar atos incompatíveis com os valores institucionais.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 29º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial deverá manter postura respeitosa perante a comunidade, contribuindo para o fortalecimento da credibilidade da Polícia Federal de UNI-PF.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DA UNIFORMIZAÇÃO -->
+      <section id="secao-uniformizacao" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Normas de Apresentação</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DA UNIFORMIZAÇÃO</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 30º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O uniforme da Polícia Federal representa a identidade institucional da corporação e deverá ser utilizado de forma padronizada por todos os integrantes durante o exercício de suas funções.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 31º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial deverá utilizar exclusivamente os uniformes disponibilizados e autorizados pela corporação, observando a atividade desempenhada e a função exercida. É vedada a utilização de vestimentas não autorizadas, bem como a combinação de peças pertencentes a uniformes distintos.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 32º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O policial deverá manter seu uniforme em perfeitas condições de apresentação, zelando pela imagem institucional da Polícia Federal.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DOS UNIFORMES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 33º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os uniformes da corporação serão classificados conforme sua finalidade operacional. Compõem a padronização da Polícia Federal:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Uniforme Administrativo;</li>
+              <li><strong class="text-goldBright">II</strong> – Uniforme Operacional;</li>
+              <li><strong class="text-goldBright">III</strong> – Uniforme do COT.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">Cada uniforme deverá ser utilizado exclusivamente nas situações para as quais foi destinado.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – DO UNIFORME DO COT</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 34º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O uniforme do Comando de Operações Táticas (COT) destina-se exclusivamente às operações de alto risco previamente autorizadas pela Diretoria ou pelo Comando da operação. É vedada sua utilização em:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Operação Velada;</li>
+              <li>Diligências de rotina;</li>
+              <li>Cumprimento de mandados de baixo risco;</li>
+              <li>Permanência na Base Operacional sem justificativa;</li>
+              <li>Qualquer atividade não relacionada ao emprego do COT.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">O uso indevido do uniforme constitui infração disciplinar e poderá resultar na aplicação das sanções previstas neste Manual.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DOS EQUIPAMENTOS (ARMONETE) -->
+      <section id="secao-equipamentos" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Armamento e Equipamentos Operacionais</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DOS EQUIPAMENTOS (ARMONETE)</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 35º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O Armonete constitui o setor responsável pelo fornecimento dos equipamentos operacionais da Polícia Federal. Todo policial deverá retirar exclusivamente os materiais compatíveis com sua patente e função.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 36º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A retirada de equipamentos não autorizados caracteriza descumprimento das normas internas e poderá ensejar responsabilização disciplinar. Todo equipamento disponibilizado pela corporação deverá ser utilizado exclusivamente em serviço.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – EQUIPAMENTOS POR PATENTE</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 37º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os Agentes Federais Classe III, Classe II e Classe I poderão retirar os seguintes equipamentos:</p>
+            <ul class="mt-2 grid gap-1.5 pl-5 list-disc text-sm text-inkLight sm:grid-cols-2">
+              <li>01 Fuzil (à escolha) + 250 munições;</li>
+              <li>01 Pistola + 100 munições;</li>
+              <li>01 Algema;</li>
+              <li>01 Colete Balístico (+ 01 de reserva);</li>
+              <li>01 Taser (arma de incapacitação elétrica);</li>
+              <li>01 Rádio Comunicador;</li>
+              <li>01 Lanterna;</li>
+              <li>01 Boricam;</li>
+              <li>01 Energético;</li>
+              <li>05 Cones de sinalização.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 38º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os ocupantes dos cargos de Papiloscopista Federal, Escrivão, Perito Criminal, Perito-Chefe e Diretoria poderão retirar todos os equipamentos previstos no artigo anterior, acrescidos de:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Maleta de Evidências;</li>
+              <li>Saquinhos para Evidências;</li>
+              <li>Spray de Pimenta.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">Esses equipamentos destinam-se exclusivamente ao desempenho das atribuições técnicas inerentes às respectivas funções.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 39º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os Delegados poderão retirar todos os equipamentos operacionais disponibilizados no Armonete, excetuando-se os materiais destinados exclusivamente à coleta e preservação de evidências.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – RESPONSABILIDADE</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 40º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial será responsável pelos equipamentos retirados durante o expediente, devendo devolvê-los ao término do serviço nas mesmas condições em que foram disponibilizados. A perda, abandono ou utilização indevida de equipamentos poderá ensejar responsabilização administrativa.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DAS COMUNICAÇÕES OPERACIONAIS -->
+      <section id="secao-comunicacoes" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Modulação e Rádio</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DAS COMUNICAÇÕES OPERACIONAIS</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 41º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A comunicação operacional, denominada modulação, constitui o principal meio de coordenação entre as equipes da Polícia Federal e a Central de Operações. Toda comunicação deverá ser realizada de forma clara, objetiva e estritamente relacionada ao serviço policial. É vedada a utilização do rádio para assuntos particulares, brincadeiras, discussões ou qualquer comunicação que comprometa a organização operacional.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DOS PREFIXOS OPERACIONAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 42º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As equipes da Polícia Federal serão identificadas pelos seguintes prefixos operacionais, correspondentes às viaturas e à unidade aérea da corporação:</p>
+            <ul class="mt-2 space-y-1 pl-5 list-disc text-sm text-inkLight">
+              <li><strong class="text-white">Alfa</strong> – Toyota Corolla;</li>
+              <li><strong class="text-white">Bravo</strong> – Mitsubishi Triton;</li>
+              <li><strong class="text-white">Charlie</strong> – Chevrolet S10;</li>
+              <li><strong class="text-white">Comando</strong> – Chevrolet Trailblazer;</li>
+              <li><strong class="text-white">COAP</strong> – Unidade de Aviação Operacional da Polícia Federal.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">Cada equipe deverá utilizar exclusivamente o prefixo correspondente à viatura empregada durante o serviço.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]"><strong class="text-goldBright">§1º</strong> A viatura Chevrolet Trailblazer, identificada pelo prefixo Comando, constitui veículo de uso exclusivo da Administração da Polícia Federal, destinando-se às atividades da Diretoria e do Comando Administrativo.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]"><strong class="text-goldBright">§2º</strong> A utilização da viatura de Comando por integrantes não pertencentes à Administração dependerá de autorização expressa da Diretoria-Geral.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]"><strong class="text-goldBright">§3º</strong> A unidade aérea COAP constitui recurso operacional especializado, sendo permitida a atuação de apenas uma aeronave simultaneamente.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]"><strong class="text-goldBright">§4º</strong> Toda ativação, decolagem, apoio operacional e encerramento das atividades da COAP deverão ser obrigatoramente comunicados à Central de Operações.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]"><strong class="text-goldBright">§5º</strong> O emprego da aeronave da COAP é de uso exclusivo dos policiais devidamente capacitados e certificados para operações aéreas pela Polícia Federal. Fica expressamente proibida a utilização da aeronave por integrantes que não possuam a qualificação exigida ou que não tenham sido autorizados pelo Comando ou pela Diretoria-Geral. O descumprimento desta norma caracterizará infração disciplinar grave, sujeitando o responsável às medidas administrativas previstas neste Manual.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – DO INÍCIO DO SERVIÇO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 43º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Ao iniciar o expediente, toda equipe deverá comunicar imediatamente à Central de Operações:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Prefixo da equipe;</li>
+              <li>Nome ou função dos policiais presentes;</li>
+              <li>Início do serviço.</li>
+            </ul>
+            <div class="mt-3 rounded-xl border border-tacticalGold/30 bg-obsidian p-3 font-mono text-xs text-goldBright">
+              Exemplo: Central, Alfa - 002 iniciando serviço. Equipe composta pelo Agente Henrique, Agente Lucas e Delegado Gustavo.
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">Somente após essa comunicação a equipe será considerada oficialmente disponível para o serviço.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO IV – DA OPERAÇÃO VELADA</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 44º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A Polícia Federal não realiza patrulhamento ostensivo. Quando houver circulação pela cidade para produção de inteligência, diligências, observação de áreas ou pronta resposta, a atividade será denominada Operação Velada. Durante a Operação Velada, as equipes permanecerão à disposição da Central e do Comando para atendimento das demandas operacionais.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO V – DO CONTROLE OPERACIONAL</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 45º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As unidades terrestres da Polícia Federal poderão atuar simultaneamente em Operação Velada, diligências, cumprimento de mandados, investigações ou demais atividades operacionais, desde que devidamente comunicadas à Central de Operações.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">O Comando de Aviação Operacional (COAP) constitui um recurso operacional exclusivo da corporação, sendo permitida a atuação de apenas uma unidade aérea por vez. A atividade do COAP dependerá de autorização do Comando ou da necessidade operacional da ocorrência, devendo sua ativação e encerramento serem obrigatoriamente comunicados à Central.</p>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os policiais ocupantes dos cargos de Papiloscopista Federal, Escrivão, Perito Criminal, Perito-Chefe e demais funções técnicas poderão permanecer na Base Operacional para execução de atividades inerentes às suas atribuições, tais como:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Análise de evidências;</li>
+              <li>Produção de laudos;</li>
+              <li>Elaboração de relatórios;</li>
+              <li>Organização de materiais periciais;</li>
+              <li>Apoio técnico às investigações.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">A permanência desses servidores na Base Operacional não será considerada inatividade, uma vez que suas atividades são essenciais ao desenvolvimento das investigações.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO VI – DOS DESLOCAMENTOS OPERACIONAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 46º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Toda equipe deverá manter a Central informada sobre seus deslocamentos durante o expediente. Será obrigatória a modulação nos seguintes casos:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Início do deslocamento;</li>
+              <li>Cumprimento de mandado;</li>
+              <li>Atendimento de ocorrência;</li>
+              <li>Solicitação de apoio;</li>
+              <li>Início de operação;</li>
+              <li>Encerramento de operação;</li>
+              <li>Retorno à Base Operacional.</li>
+            </ul>
+            <div class="mt-3 space-y-1 rounded-xl border border-tacticalGold/30 bg-obsidian p-3 font-mono text-xs text-goldBright">
+              <p>Exemplos:</p>
+              <p>Alfa - 002 em deslocamento para cumprimento de mandado.</p>
+              <p>Bravo - 003 em apoio à equipe Charlie.</p>
+              <p>Charlie - 006 retornando à Base Operacional.</p>
+              <p>Caçador - PR 10 decolando para apoio à operação.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO VII – DO ENCERRAMENTO DO SERVIÇO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 47º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Ao término do expediente, toda equipe deverá informar à Central o encerramento das atividades e o retorno à Base Operacional.</p>
+            <div class="mt-3 rounded-xl border border-tacticalGold/30 bg-obsidian p-3 font-mono text-xs text-goldBright">
+              Exemplo: Central, Bravo - 002 encerrando serviço. Equipe retornando à Base Operacional.
+            </div>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO VIII – DAS INFRAÇÕES RELACIONADAS À MODULAÇÃO</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 48º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Constituem infrações relacionadas às comunicações operacionais:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Deixar de informar o início do serviço;</li>
+              <li><strong class="text-goldBright">II</strong> – Deixar de informar o encerramento do expediente;</li>
+              <li><strong class="text-goldBright">III</strong> – Não comunicar deslocamentos operacionais;</li>
+              <li><strong class="text-goldBright">IV</strong> – Omitir informações relevantes durante operações;</li>
+              <li><strong class="text-goldBright">V</strong> – Utilizar linguagem incompatível com o ambiente profissional;</li>
+              <li><strong class="text-goldBright">VI</strong> – Realizar conversas paralelas durante as comunicações oficiais.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 49º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O policial que descumprir as normas deste capítulo estará sujeito às seguintes medidas disciplinares:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Advertência verbal;</li>
+              <li><strong class="text-goldBright">II</strong> – Em caso de reincidência, encaminhamento ao Setor de Recursos Humanos para adoção das medidas administrativas cabíveis;</li>
+              <li><strong class="text-goldBright">III</strong> – Persistindo a conduta, poderão ser aplicadas as demais sanções disciplinares previstas neste Manual.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- DAS OPERAÇÕES POLICIAIS -->
+      <section id="secao-operacoes" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Emprego Tático</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DAS OPERAÇÕES POLICIAIS</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 50º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As operações policiais constituem ações planejadas destinadas ao cumprimento de mandados judiciais, diligências investigativas, prisões, apoio às demais forças de segurança e demais atividades de competência da Polícia Federal. Toda operação deverá observar os princípios da legalidade, proporcionalidade, segurança, disciplina e eficiência.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 51º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Sempre que possível, as operações deverão ser precedidas de planejamento operacional, definindo:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Objetivo da missão;</li>
+              <li><strong class="text-goldBright">II</strong> – Efetivo empregado;</li>
+              <li><strong class="text-goldBright">III</strong> – Viaturas utilizadas;</li>
+              <li><strong class="text-goldBright">IV</strong> – Equipamentos necessários;</li>
+              <li><strong class="text-goldBright">V</strong> – Estratégia operacional;</li>
+              <li><strong class="text-goldBright">VI</strong> – Responsável pelo comando da operação.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 52º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Durante toda operação, os policiais deverão permanecer subordinados ao comandante designado, cumprindo suas determinações e mantendo disciplina operacional.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO II – DAS OPERAÇÕES EM COMUNIDADES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 53º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As operações realizadas em comunidades deverão ocorrer de forma planejada, observando os princípios da segurança operacional e da preservação da integridade física dos policiais e dos cidadãos.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 54º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O ingresso em comunidades poderá ocorrer nas seguintes situações:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Cumprimento de mandado judicial;</li>
+              <li><strong class="text-goldBright">II</strong> – Prisão em flagrante delito;</li>
+              <li><strong class="text-goldBright">III</strong> – Apoio a equipes policiais;</li>
+              <li><strong class="text-goldBright">IV</strong> – Operações autorizadas pelo Comando;</li>
+              <li><strong class="text-goldBright">V</strong> – Situações excepcionais devidamente justificadas.</li>
+              <li><strong class="text-goldBright">VI</strong> – Mediante perseguição iniciada fora da comunidade.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 55º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Antes do ingresso em comunidades, a equipe responsável deverá comunicar à Central:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Local da operação;</li>
+              <li>Efetivo empregado;</li>
+              <li>Objetivo da ação;</li>
+              <li>Necessidade de apoio, quando houver.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO III – DO EMPREGO DO COT</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 56º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O Comando de Operações Táticas (COT) constitui a unidade especializada da Polícia Federal destinada ao emprego em ocorrências de elevado risco operacional.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 57º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O uniforme e os equipamentos do COT somente poderão ser utilizados mediante autorização do Comando.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 58º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O emprego do COT será admitido, preferencialmente, nas seguintes situações:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Cumprimento de mandados envolvendo indivíduos de alta periculosidade;</li>
+              <li><strong class="text-goldBright">II</strong> – Operações contra organizações criminosas;</li>
+              <li><strong class="text-goldBright">III</strong> – Resgate de reféns;</li>
+              <li><strong class="text-goldBright">IV</strong> – Apoio em ocorrências de elevado risco;</li>
+              <li><strong class="text-goldBright">V</strong> – Demais situações autorizadas pela Diretoria.</li>
+            </ul>
+            <blockquote class="mt-3 rounded-xl border-l-4 border-tacticalGold bg-obsidian p-3.5 text-sm italic text-inkLight">
+              <strong class="not-italic text-goldBright">Observação:</strong> “O emprego do COT não dependerá exclusivamente do local da ocorrência, mas da avaliação do nível de risco realizada pelo Comando da operação."
+            </blockquote>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 59º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É vedada a utilização do uniforme do COT em:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Operações Veladas;</li>
+              <li>Diligências administrativas;</li>
+              <li>Atividades rotineiras;</li>
+              <li>Permanência na Base Operacional sem justificativa.</li>
+            </ul>
+            <p class="mt-2 text-sm leading-relaxed text-inkLight sm:text-[15px]">O uso inadequado do uniforme será considerado infração disciplinar.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DO CUMPRIMENTO DE MANDADOS & DO SERVIÇO DE OPERAÇÕES AÉREAS -->
+      <section id="secao-mandados" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Diligências e Aviação</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DO CUMPRIMENTO DE MANDADOS E OPERAÇÕES AÉREAS</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DO CUMPRIMENTO DE MANDADOS – CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 60º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O cumprimento de mandados deverá observar rigorosamente as determinações judiciais e os procedimentos operacionais estabelecidos neste Manual.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 61º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Antes do cumprimento do mandado, a equipe deverá realizar planejamento operacional contendo:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Identificação do alvo;</li>
+              <li>Endereço da diligência;</li>
+              <li>Efetivo empregado;</li>
+              <li>Equipamentos necessários;</li>
+              <li>Avaliação dos riscos.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 62º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Durante o cumprimento do mandado, a equipe deverá:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Identificar-se como Polícia Federal;</li>
+              <li><strong class="text-goldBright">II</strong> – Garantir a segurança do local;</li>
+              <li><strong class="text-goldBright">III</strong> – Cumprir estritamente a ordem judicial;</li>
+              <li><strong class="text-goldBright">IV</strong> – Preservar eventuais evidências encontradas.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 63º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Concluída a diligência, a equipe deverá comunicar o resultado à Central e providenciar os registros administrativos pertinentes.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DO SERVIÇO DE OPERAÇÕES AÉREAS – CAPÍTULO I – DAS COMPETÊNCIAS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 64º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O Serviço de Operações Aéreas (SOA) é responsável pelo emprego da aeronave da Polícia Federal em apoio às operações policiais.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 65º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Compete ao SOA:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Apoio aéreo às equipes terrestres;</li>
+              <li><strong class="text-goldBright">II</strong> – Observação e monitoramento de áreas;</li>
+              <li><strong class="text-goldBright">III</strong> – Acompanhamento de operações policiais;</li>
+              <li><strong class="text-goldBright">IV</strong> – Apoio em perseguições;</li>
+              <li><strong class="text-goldBright">V</strong> – Transporte operacional, quando autorizado.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 66º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O emprego do SOA dependerá de autorização do Comando ou da necessidade operacional da ocorrência.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 67º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Toda decolagem e pouso deverão ser comunicados à Central de Operações.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 68º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Por se tratar de recurso especializado, somente uma aeronave poderá permanecer em operação simultaneamente.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DA COLETA DE EVIDÊNCIAS, ATRIBUIÇÕES, DEVERES, VEDAÇÕES, SANÇÕES E RH -->
+      <section id="secao-evidencias" class="searchable-block space-y-5 rounded-3xl border border-steelBorder bg-charcoal p-6 shadow-lg shadow-black/30 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Perícia, Conduta e Disciplina</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">EVIDÊNCIAS, ATRIBUIÇÕES, DEVERES, VEDAÇÕES, SANÇÕES E RH</h2>
+        </div>
+
+        <!-- Coleta de Evidências -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DA COLETA DE EVIDÊNCIAS – CAPÍTULO I – DAS COMPETÊNCIAS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 69º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A coleta, acondicionamento, identificação e preservação das evidências constituem atividade técnica especializada.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 70º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Compete exclusivamente aos seguintes cargos:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Papiloscopista Federal;</li>
+              <li>Escrivão;</li>
+              <li>Perito Criminal;</li>
+              <li>Perito-Chefe.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 71º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os demais policiais deverão preservar integralmente o local da ocorrência, evitando qualquer alteração que possa comprometer a cadeia de custódia das evidências.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 72º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É proibido:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Retirar objetos do local sem autorização;</li>
+              <li>Alterar a cena do crime;</li>
+              <li>Manipular evidências;</li>
+              <li>Coletar vestígios sem competência funcional.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 73º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Sempre que houver necessidade de coleta de evidências, a equipe operacional deverá solicitar o comparecimento dos servidores competentes.</p>
+            <blockquote class="mt-3 rounded-xl border-l-4 border-tacticalGold bg-obsidian p-3.5 text-sm italic text-inkLight">
+              <strong class="not-italic text-goldBright">Observação:</strong> "Enquanto aguarda a chegada da equipe técnica, os policiais responsáveis pela ocorrência deverão garantir o isolamento e a preservação do local, sendo vedada qualquer intervenção que comprometa os vestígios."
+            </blockquote>
+          </article>
+
+          <h4 class="pt-2 text-sm font-bold uppercase tracking-wider text-goldBright">CAPÍTULO II – DA PRESERVAÇÃO DO LOCAL</h4>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 74º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Até a chegada da equipe responsável pela perícia, caberá aos policiais presentes:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Isolar o local;</li>
+              <li><strong class="text-goldBright">II</strong> – Controlar o acesso de terceiros;</li>
+              <li><strong class="text-goldBright">III</strong> – Preservar todos os vestígios encontrados;</li>
+              <li><strong class="text-goldBright">IV</strong> – Informar à Central sobre a necessidade de apoio técnico.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 75º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">A violação da cadeia de custódia das evidências poderá comprometer a investigação e ensejar responsabilização disciplinar do policial responsável.</p>
+          </article>
+        </div>
+
+        <!-- Atribuições Funcionais -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DAS ATRIBUIÇÕES FUNCIONAIS</h3>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-inkMuted">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h4>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 76º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Cada cargo da Polícia Federal possui atribuições específicas, devendo seus ocupantes desempenhar suas funções com responsabilidade, profissionalismo e observância às normas deste Manual.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 77º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As atribuições detalhadas de cada patente encontram-se disponíveis no e-mail institucional da corporação. É dever de todo integrante conhecer as competências inerentes ao cargo que ocupa. O desconhecimento das atribuições funcionais não exime o policial de suas responsabilidades.</p>
+          </article>
+
+          <h4 class="pt-2 text-xs font-bold uppercase tracking-wider text-inkMuted">CAPÍTULO II – DO EXERCÍCIO DA FUNÇÃO</h4>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 78º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É vedado ao policial exercer atribuições exclusivas de outro cargo, salvo quando houver autorização expressa da Diretoria ou situação excepcional devidamente justificada.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 79º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial deverá atuar dentro dos limites de sua competência funcional, colaborando com os demais setores sempre que solicitado.</p>
+          </article>
+        </div>
+
+        <!-- Deveres dos Integrantes -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DOS DEVERES DOS INTEGRANTES – CAPÍTULO I – DOS DEVERES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 80º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">São deveres de todo integrante da Polícia Federal:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Cumprir este Manual;</li>
+              <li><strong class="text-goldBright">II</strong> – Respeitar a hierarquia;</li>
+              <li><strong class="text-goldBright">III</strong> – Agir com ética e profissionalismo;</li>
+              <li><strong class="text-goldBright">IV</strong> – Zelar pelo patrimônio da corporação;</li>
+              <li><strong class="text-goldBright">V</strong> – Cumprir as determinações do Comando;</li>
+              <li><strong class="text-goldBright">VI</strong> – Preservar o sigilo das investigações;</li>
+              <li><strong class="text-goldBright">VII</strong> – Tratar todos os integrantes com respeito;</li>
+              <li><strong class="text-goldBright">VIII</strong> – Manter comportamento compatível com a função policial.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 81º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo policial deverá representar a Polícia Federal de forma digna, tanto durante o serviço quanto fora dele, preservando a credibilidade da instituição.</p>
+          </article>
+        </div>
+
+        <!-- Das Vedações -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DAS VEDAÇÕES – CAPÍTULO I – DAS CONDUTAS PROIBIDAS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 82º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">É proibido ao integrante da Polícia Federal:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Desrespeitar superiores ou subordinados;</li>
+              <li><strong class="text-goldBright">II</strong> – Descumprir ordens legais;</li>
+              <li><strong class="text-goldBright">III</strong> – Utilizar equipamentos não autorizados;</li>
+              <li><strong class="text-goldBright">IV</strong> – Compartilhar informações sigilosas;</li>
+              <li><strong class="text-goldBright">V</strong> – Utilizar uniformes inadequados para a atividade desempenhada;</li>
+              <li><strong class="text-goldBright">VI</strong> – Abandonar o serviço sem autorização;</li>
+              <li><strong class="text-goldBright">VII</strong> – Omitir informações relevantes durante operações;</li>
+              <li><strong class="text-goldBright">VIII</strong> – Praticar atos incompatíveis com a ética policial;</li>
+              <li><strong class="text-goldBright">IX</strong> – Utilizar a estrutura da corporação para benefício próprio;</li>
+              <li><strong class="text-goldBright">X</strong> – Expor conflitos internos da corporação em ambientes públicos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Das Medidas Disciplinares -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DAS MEDIDAS DISCIPLINARES – CAPÍTULO I – DAS SANÇÕES</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 83º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O policial que descumprir as normas deste Manual estará sujeito às medidas disciplinares previstas neste capítulo. As sanções serão aplicadas conforme a gravidade da conduta, os antecedentes funcionais e a reincidência.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 84º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">As medidas disciplinares poderão consistir em:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Advertência verbal;</li>
+              <li><strong class="text-goldBright">II</strong> – Advertência formal;</li>
+              <li><strong class="text-goldBright">III</strong> – Encaminhamento ao Setor de Recursos Humanos;</li>
+              <li><strong class="text-goldBright">IV</strong> – Suspensão das atividades operacionais;</li>
+              <li><strong class="text-goldBright">V</strong> – Rebaixamento de patente;</li>
+              <li><strong class="text-goldBright">VI</strong> – Desligamento da corporação.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 85º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Antes da aplicação de sanções de maior gravidade, o policial poderá apresentar esclarecimentos à Diretoria ou ao setor competente, conforme procedimento interno da corporação.</p>
+          </article>
+
+          <h4 class="pt-2 text-xs font-bold uppercase tracking-wider text-inkMuted">CAPÍTULO II – DAS INFRAÇÕES</h4>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 86º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Constituem infrações disciplinares, entre outras:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-6 text-sm text-inkLight">
+              <li>Descumprimento deste Manual;</li>
+              <li>Falta de respeito à hierarquia;</li>
+              <li>Ausência de modulação obrigatória;</li>
+              <li>Uso indevido de equipamentos;</li>
+              <li>Utilização indevida do uniforme do COT;</li>
+              <li>Coleta irregular de evidências;</li>
+              <li>Abandono de serviço;</li>
+              <li>Conduta incompatível com os valores da instituição.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Do Setor de Recursos Humanos -->
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DO SETOR DE RECURSOS HUMANOS – CAPÍTULO I – DAS COMPETÊNCIAS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 87º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O Setor de Recursos Humanos é responsável pela gestão administrativa dos integrantes da Polícia Federal. Compete ao RH:</p>
+            <ul class="mt-2 space-y-1.5 pl-4 text-sm text-inkLight">
+              <li><strong class="text-goldBright">I</strong> – Gerenciar o quadro de pessoal;</li>
+              <li><strong class="text-goldBright">II</strong> – Receber denúncias de infrações disciplinares;</li>
+              <li><strong class="text-goldBright">III</strong> – Conduzir processos administrativos internos;</li>
+              <li><strong class="text-goldBright">IV</strong> – Registrar advertências e sanções;</li>
+              <li><strong class="text-goldBright">V</strong> – Controlar promoções, afastamentos e desligamentos;</li>
+              <li><strong class="text-goldBright">VI</strong> – Auxiliar a Diretoria na gestão da corporação.</li>
+            </ul>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 88º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Toda ocorrência disciplinar deverá ser registrada para análise do setor competente.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DISPOSIÇÕES FINAIS, VIGÊNCIA E ASSINATURAS -->
+      <section id="disposicoes-finais" class="searchable-block space-y-6 rounded-3xl border border-tacticalGold/40 bg-charcoal p-6 shadow-xl shadow-black/40 sm:p-8">
+        <div class="border-b border-steelBorder pb-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-goldBright">Encerramento Normativo</span>
+          <h2 class="mt-1 text-xl font-extrabold text-white sm:text-2xl">DAS DISPOSIÇÕES FINAIS E VIGÊNCIA</h2>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">CAPÍTULO I – DAS DISPOSIÇÕES GERAIS</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 89º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Este Manual entra em vigor na data de sua publicação, tornando-se obrigatório para todos os integrantes da Polícia Federal de UNI-PF.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 90º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Os casos omissos serão analisados pela Diretoria, que poderá expedir normas complementares sempre que necessário para garantir o bom funcionamento da corporação.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 91º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Este Manual poderá ser atualizado sempre que houver necessidade de adequação dos procedimentos operacionais, alterações na estrutura da corporação ou criação de novas diretrizes internas. As atualizações deverão ser comunicadas oficialmente a todos os integrantes.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 92º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Todo integrante da Polícia Federal deverá manter-se atualizado quanto às normas internas, procedimentos operacionais e determinações expedidas pela Diretoria.</p>
+          </article>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 93º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">O ingresso e a permanência na Polícia Federal de UNI-PF implicam na ciência e aceitação integral das normas estabelecidas neste Manual.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DA VIGÊNCIA</h3>
+
+          <article class="searchable-article rounded-xl border border-steelBorder/60 bg-charcoal/80 p-4">
+            <span class="font-mono text-xs font-bold text-goldBright">Art. 94º</span>
+            <p class="mt-1 text-sm leading-relaxed text-inkLight sm:text-[15px]">Este Manual de Procedimentos Operacionais Padrão (POP) entra em vigor na data de sua publicação, revogando quaisquer orientações internas que contrariem as disposições aqui estabelecidas. Todos os integrantes da Polícia Federal de UNI-PF deverão observar integralmente as normas previstas neste Manual, cabendo à Diretoria-Geral interpretar, complementar e atualizar seu conteúdo sempre que necessário ao interesse da corporação.</p>
+          </article>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-steelBorder/80 bg-obsidian/65 p-5">
+          <h3 class="text-base font-bold text-goldBright sm:text-lg">DISPOSIÇÃO FINAL</h3>
+          <p class="text-sm leading-relaxed text-inkLight sm:text-[15px]">Este documento foi elaborado com a finalidade de padronizar os procedimentos administrativos e operacionais da Polícia Federal de UNI-PF, promovendo maior organização, disciplina e eficiência no exercício das atividades policiais.</p>
+          <p class="text-sm leading-relaxed text-inkLight sm:text-[15px]">As normas aqui estabelecidas deverão ser observadas por todos os integrantes da corporação, independentemente da patente ou função exercida.</p>
+          <p class="text-sm leading-relaxed text-inkLight sm:text-[15px]">A Diretoria-Geral reserva-se o direito de alterar, complementar ou revogar dispositivos deste Manual sempre que houver necessidade de atualização dos procedimentos ou adequação às diretrizes da corporação.</p>
+          <p class="pt-2 font-mono text-sm font-semibold text-goldBright">UNI-PF, 13 de Julho de 2026.</p>
+        </div>
+
+        <!-- Assinaturas Institucionais -->
+        <div class="grid gap-5 pt-2 md:grid-cols-3">
+          <div class="flex flex-col justify-between rounded-2xl border border-steelBorder bg-obsidian/80 p-5 text-center">
+            <div class="flex min-h-[56px] items-center justify-center border-b border-steelBorder/80 pb-3">
+              <span class="font-serif text-2xl italic tracking-wide text-goldBright">Andros Lombardo</span>
+            </div>
+            <div class="pt-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-white">DIRETORIA-GERAL</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-steelBorder bg-obsidian/80 p-5 text-center">
+            <div class="flex min-h-[56px] items-center justify-center border-b border-steelBorder/80 pb-3">
+              <span class="font-serif text-2xl italic tracking-wide text-goldBright">Clarisse Diangelo</span>
+            </div>
+            <div class="pt-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-white">DIRETORIA-GERAL</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-steelBorder bg-obsidian/80 p-5 text-center">
+            <div class="flex min-h-[56px] items-center justify-center border-b border-steelBorder/80 pb-3">
+              <span class="font-serif text-2xl italic tracking-wide text-goldBright">André Alisson</span>
+            </div>
+            <div class="pt-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-white">ESCRIVÃO</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rodapé Institucional -->
+        <footer class="border-t border-steelBorder pt-6 text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-goldBright sm:text-sm">POLÍCIA FEDERAL – UNI-PF</p>
+          <p class="mt-1 text-sm italic text-inkMuted">"Disciplina, Inteligência e Compromisso com a Justiça."</p>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Botão flutuante para voltar ao topo -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    title="Voltar ao topo"
+    aria-label="Voltar ao topo"
+    class="fixed bottom-6 right-6 z-30 hidden rounded-2xl border border-tacticalGold/60 bg-panel/95 p-3 text-goldBright shadow-xl shadow-black/50 backdrop-blur transition hover:-translate-y-0.5 hover:bg-tacticalGold hover:text-obsidian no-print"
+  >
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      /**
+       * Estrutura de navegação lateral sincronizada com as seções e capítulos do manual.
+       */
+      const navGroups = [
+        {
+          title: 'Início',
+          items: [
+            { label: 'Apresentação', href: '#apresentacao' },
+            { label: 'Sumário', href: '#sumario' },
+          ],
+        },
+        {
+          title: 'Título I – Disposições Gerais',
+          items: [
+            { label: 'Cap. I – Finalidades (Art. 1º–3º)', href: '#cap-1-gerais' },
+            { label: 'Cap. II – Objetivos (Art. 4º–5º)', href: '#cap-2-gerais' },
+          ],
+        },
+        {
+          title: 'Título II – PF UNI-PF',
+          items: [
+            { label: 'Cap. I – Instituição (Art. 6º–8º)', href: '#cap-1-pf-unipf' },
+            { label: 'Cap. II – Competências (Art. 9º)', href: '#cap-2-pf-unipf' },
+            { label: 'Cap. III – Missão, Visão e Valores', href: '#cap-3-pf-unipf' },
+          ],
+        },
+        {
+          title: 'Título III – Diretrizes',
+          items: [
+            { label: 'Cap. II – Hierarquia (Art. 16º–18º)', href: '#cap-2-diretrizes' },
+            { label: 'Cap. III – Disciplina (Art. 19º–20º)', href: '#cap-3-diretrizes' },
+            { label: 'Cap. IV – Ética (Art. 21º–23º)', href: '#cap-4-diretrizes' },
+          ],
+        },
+        {
+          title: 'Título IV – Conduta',
+          items: [
+            { label: 'Cap. I – Em Serviço (Art. 24º–26º)', href: '#cap-1-conduta' },
+            { label: 'Cap. II – Fora de Serviço (Art. 27º–29º)', href: '#cap-2-conduta' },
+          ],
+        },
+        {
+          title: 'Operacional e Normas',
+          items: [
+            { label: 'Uniformização (Art. 30º–34º)', href: '#secao-uniformizacao' },
+            { label: 'Equipamentos / Armonete (Art. 35º–40º)', href: '#secao-equipamentos' },
+            { label: 'Comunicações (Art. 41º–49º)', href: '#secao-comunicacoes' },
+            { label: 'Operações Policiais (Art. 50º–59º)', href: '#secao-operacoes' },
+            { label: 'Mandados e SOA (Art. 60º–68º)', href: '#secao-mandados' },
+            { label: 'Evidências, Sanções e RH (Art. 69º–88º)', href: '#secao-evidencias' },
+            { label: 'Disposições Finais (Art. 89º–94º)', href: '#disposicoes-finais' },
+          ],
+        },
+      ];
+
+      const desktopNav = document.getElementById('desktopSidebarNav');
+      const mobileNav = document.getElementById('mobileSidebarNav');
+
+      /**
+       * Renderiza a árvore de links de navegação em um container alvo.
+       */
+      function renderNav(container, onItemClick) {
+        if (!container) return;
+        container.innerHTML = '';
+
+        navGroups.forEach((group) => {
+          const wrapper = document.createElement('div');
+          const heading = document.createElement('p');
+          heading.className = 'mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-inkMuted';
+          heading.textContent = group.title;
+          wrapper.appendChild(heading);
+
+          const list = document.createElement('ul');
+          list.className = 'space-y-1 border-l border-steelBorder pl-2.5';
+
+          group.items.forEach((item) => {
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = item.href;
+            link.textContent = item.label;
+            link.className =
+              'block rounded-lg px-2 py-1 text-inkLight/90 transition hover:bg-panel hover:text-goldBright';
+            if (typeof onItemClick === 'function') {
+              link.addEventListener('click', onItemClick);
+            }
+            li.appendChild(link);
+            list.appendChild(li);
+          });
+
+          wrapper.appendChild(list);
+          container.appendChild(wrapper);
+        });
+      }
+
+      // Controle da gaveta móvel
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileBackdrop = document.getElementById('mobileDrawerBackdrop');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+
+      function openMobileMenu() {
+        mobileDrawer.classList.remove('-translate-x-full');
+        mobileBackdrop.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeMobileMenu() {
+        mobileDrawer.classList.add('-translate-x-full');
+        mobileBackdrop.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      renderNav(desktopNav);
+      renderNav(mobileNav, closeMobileMenu);
+
+      mobileMenuBtn?.addEventListener('click', openMobileMenu);
+      closeMobileMenuBtn?.addEventListener('click', closeMobileMenu);
+      mobileBackdrop?.addEventListener('click', closeMobileMenu);
+
+      // Barra de progresso de leitura e botão voltar ao topo
+      const progressBar = document.getElementById('readingProgress');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        if (progressBar) {
+          progressBar.style.width = pct.toFixed(2) + '%';
+        }
+
+        if (backToTopBtn) {
+          if (scrollTop > 400) {
+            backToTopBtn.classList.remove('hidden');
+          } else {
+            backToTopBtn.classList.add('hidden');
+          }
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      backToTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Sistema de busca e realce sem alterar permanentemente o HTML original
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const resetSearchInlineBtn = document.getElementById('resetSearchInlineBtn');
+      const searchStatusBar = document.getElementById('searchStatusBar');
+      const searchStatusText = document.getElementById('searchStatusText');
+      const searchableBlocks = Array.from(document.querySelectorAll('.searchable-block'));
+
+      // Armazena o HTML original de cada bloco para restauração limpa
+      const originalHtmlMap = new WeakMap();
+      searchableBlocks.forEach((block) => {
+        originalHtmlMap.set(block, block.innerHTML);
+      });
+
+      /**
+       * Escapa caracteres especiais para uso seguro em expressão regular.
+       */
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      /**
+       * Aplica realce visual apenas em nós de texto fora de tags HTML.
+       */
+      function highlightTextInElement(rootElement, term) {
+        if (!term) return 0;
+        const regex = new RegExp(`(${escapeRegExp(term)})`, 'gi');
+        let matches = 0;
+
+        const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parentTag = node.parentElement ? node.parentElement.tagName : '';
+            if (['SCRIPT', 'STYLE', 'MARK'].includes(parentTag)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+
+        const textNodes = [];
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+          textNodes.push(currentNode);
+        }
+
+        textNodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          regex.lastIndex = 0;
+          let match;
+
+          while ((match = regex.exec(text)) !== null) {
+            matches += 1;
+            if (match.index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            lastIndex = regex.lastIndex;
+          }
+
+          if (lastIndex < text.length) {
+            fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          }
+
+          node.parentNode.replaceChild(fragment, node);
+        });
+
+        return matches;
+      }
+
+      function applySearch() {
+        const rawQuery = (searchInput?.value || '').trim();
+        clearSearchBtn?.classList.toggle('hidden', rawQuery.length === 0);
+
+        if (!rawQuery) {
+          searchableBlocks.forEach((block) => {
+            block.innerHTML = originalHtmlMap.get(block);
+            block.classList.remove('hidden');
+          });
+          searchStatusBar?.classList.add('hidden');
+          return;
+        }
+
+        const normalizedQuery = rawQuery.toLowerCase();
+        let totalMatches = 0;
+        let visibleSections = 0;
+
+        searchableBlocks.forEach((block) => {
+          block.innerHTML = originalHtmlMap.get(block);
+          const textContent = (block.textContent || '').toLowerCase();
+
+          if (textContent.includes(normalizedQuery)) {
+            block.classList.remove('hidden');
+            visibleSections += 1;
+            totalMatches += highlightTextInElement(block, rawQuery);
+          } else {
+            block.classList.add('hidden');
+          }
+        });
+
+        if (searchStatusBar && searchStatusText) {
+          searchStatusBar.classList.remove('hidden');
+          searchStatusBar.classList.add('flex');
+          if (totalMatches > 0) {
+            searchStatusText.innerHTML = `Encontradas <strong class="text-goldBright">${totalMatches}</strong> ocorrência(s) para "<strong class="text-white">${rawQuery}</strong>" em <strong class="text-white">${visibleSections}</strong> seção(ões).`;
+          } else {
+            searchStatusText.innerHTML = `Nenhum resultado encontrado para "<strong class="text-white">${rawQuery}</strong>".`;
+          }
+        }
+      }
+
+      function clearSearch() {
+        if (searchInput) {
+          searchInput.value = '';
+        }
+        applySearch();
+        searchInput?.focus();
+      }
+
+      searchInput?.addEventListener('input', applySearch);
+      clearSearchBtn?.addEventListener('click', clearSearch);
+      resetSearchInlineBtn?.addEventListener('click', clearSearch);
+    })();
+  </script>
+</body>
+</html>
